@@ -32,21 +32,6 @@ dashboard panel and one API request. As each request resolves, that icon lights 
 panel, fades out, and the panel populates — the dashboard assembles section by section rather than
 appearing all at once behind a single spinner.
 
-This sequence is the substance of the assignment: every comment in the Figma file describes part of
-it.
-
-### Figma comment coverage
-
-| # | Comment                                                                                       | Where it's implemented                                     |
-| - | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 1 | "This outline will be slightly animated too"                                                    | `outline-pulse` keyframe on the selected hexagon — `Honeycomb.tsx`, `index.css` |
-| 2 | Selected honeycomb gets a gradient highlight; content below shows a loading state; once data is ready the icon animates to its section and fades in; the section then populates | `useBootSequence.ts` (`idle → selected → flying → ready`), `Honeycomb.tsx` |
-| 3 | "Make the glowing blue lines in the background … circular pattern animation"                    | Counter-rotating conic-gradient rings — `SplashBackdrop.tsx` |
-| 4 | "Have a GIF here" (+ reply: the GIF has a black background)                                     | `GlowRing.tsx` — see *Assumptions* below                     |
-| 5 | Dashboard first loads in a skeleton state; each icon's data populates its section               | Per-panel skeletons + `landed()` gating in `App.tsx`         |
-
----
-
 ## APIs used
 
 All data comes from **[DummyJSON](https://dummyjson.com)** (public, no key). One request per
