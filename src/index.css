@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-app: #eff0eb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eff2f2;
+
+  --color-brand: #007aec;
+  --color-brand-soft: #e5f1fc;
+  --color-receipt: #4fb6ec;
+
+  --color-bubble-in: #eff2f2;
+  --color-bubble-out: #ede3fd;
+
+  --color-ink: #000000;
+  --color-ink-soft: #222222;
+  --color-muted: #7f7f7f;
+  --color-label: #909090;
+  --color-placeholder: #adadad;
+
+  --color-line: #ebebeb;
+  --color-line-strong: #dcdcdc;
+
+  --color-note: #f5e096;
+  --color-whatsapp: #5fd669;
+
+  --color-av-purple: #a592f5;
+  --color-av-yellow: #fbd966;
+  --color-av-coral: #ef9d7e;
+  --color-av-blue: #86a4d7;
+
+  --color-skeleton: #d9d9d9;
+  --color-skeleton-lite: #f2f2f2;
+
+  --color-splash: #0c0c0c;
+  --color-splash-navy: #16162f;
+  --color-splash-deep: #0c1833;
+  --color-splash-ocean: #0b4ba1;
+  --color-splash-cyan: #30c2fc;
+  --color-hex-dark: #120f1e;
+  --color-hex-lit: #084a96;
+
+  --radius-panel: 12px;
+  --radius-frame: 20px;
+
+  --font-sans:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-orbit: orbit 14s linear infinite;
+  --animate-outline: outline-pulse 2.4s ease-in-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes outline-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    height: 100%;
+  }
+
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-app text-ink font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-line-strong;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
