@@ -25,12 +25,7 @@ export function BootSplash({ phases, complete }: BootSplashProps) {
 
       <div className="rounded-frame pointer-events-none absolute inset-2 border border-white/10 sm:inset-3" />
 
-      <div
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
-        style={{ top: '25%' }}
-      >
-        <GlowRing />
-      </div>
+      <GlowRing />
 
       <div
         className="pointer-events-none absolute inset-x-0 px-6 text-center"

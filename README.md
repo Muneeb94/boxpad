@@ -3,6 +3,8 @@
 An implementation of the BOXpad inbox dashboard from the provided Figma file, including the
 animated boot sequence described in the Figma comments.
 
+**Live demo:** https://muneeb94.github.io/boxpad/
+
 **Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · zero runtime dependencies beyond React.
 
 ---
@@ -53,6 +55,9 @@ Every request is abortable (`AbortController`, cancelled on unmount) and every p
 loading, error, and empty states. A failure in one section shows an inline **Try again** in that
 panel only; the other three still load.
 
+Transient failures retry automatically — up to three attempts with 400 ms / 1200 ms backoff, applied
+only to network errors, 5xx and 429. A 4xx fails immediately rather than hammering the API.
+
 ---
 
 ## Project structure
@@ -67,7 +72,7 @@ src/
 │  ├─ boot/               # the splash + choreography
 │  │  ├─ BootSplash.tsx      # overlay composition
 │  │  ├─ Honeycomb.tsx       # hexagon, highlight, flight to its panel
-│  │  ├─ GlowRing.tsx        # centre ring (GIF stand-in)
+│  │  ├─ GlowRing.tsx        # centre ring GIF, black matte knocked out
 │  │  ├─ SplashBackdrop.tsx  # gradient field + rotating streaks
 │  │  ├─ sections.ts         # icon → panel map, positions, timings
 │  │  └─ useBootSequence.ts  # the state machine
@@ -104,10 +109,12 @@ components.
 
 ## Assumptions
 
-1. **The centre ring GIF isn't in the handoff.** Comment #4 says "Have a GIF here" and a reply notes
-   it ships on a black background. `GlowRing.tsx` is a CSS/SVG stand-in built to the same spec, and
-   already carries `mix-blend-screen` — the property that knocks out a black matte against the dark
-   splash. Dropping the real asset in is a one-line swap, documented in the file.
+1. **The centre ring GIF ships on a black background**, as Figma comment #4's reply notes.
+   `GlowRing.tsx` renders it with `mix-blend-screen`, which drops the black matte against the dark
+   splash without needing an alpha channel. The blend and the centring transform sit on the same
+   element on purpose — putting the transform on a wrapper creates a stacking context that isolates
+   the blend and the black square reappears. At 9.7 MB the asset is heavy for a first paint; a
+   WebM/animated-WebP conversion would cut it by roughly an order of magnitude.
 2. **Typeface.** Dev Mode inspection is gated on this Figma file, so the exact font couldn't be read.
    **Plus Jakarta Sans** is used as the closest match to the geometric, double-storey-`a` letterforms
    in the exports. It's a single token (`--font-sans`) if it needs correcting.
